@@ -572,7 +572,7 @@ fn find_existing_credential_id_for_domain(domain: &str) -> Option<Vec<u8>> {
         let Ok(password) = entry.Password() else {
             continue;
         };
-        if let Ok(blob) = decode_blob(&password.to_string()) {
+        if let Ok(blob) = decode_blob(&password.to_string_lossy()) {
             return Some(blob.cred);
         }
     }
@@ -675,6 +675,7 @@ impl<R: Runtime> Biometry<R> {
     ) -> crate::Result<()> {
         let hwnd = window
             .hwnd()
+            .map(|h| HWND(h.0))
             .map_err(|e| reject_fmt("internalError", "resolve window hwnd", &e))?;
 
         // Use the interop interface to parent the Hello dialog to our HWND.
@@ -770,7 +771,7 @@ impl<R: Runtime> Biometry<R> {
         let Ok(password) = cred.Password() else {
             return Ok(false);
         };
-        Ok(decode_blob(&password.to_string()).is_ok())
+        Ok(decode_blob(&password.to_string_lossy()).is_ok())
     }
 
     #[allow(clippy::needless_pass_by_value)]
@@ -789,6 +790,7 @@ impl<R: Runtime> Biometry<R> {
 
         let hwnd = window
             .hwnd()
+            .map(|h| HWND(h.0))
             .map_err(|e| reject_fmt("internalError", "resolve window hwnd", &e))?;
 
         let vault =
@@ -806,8 +808,8 @@ impl<R: Runtime> Biometry<R> {
             .Password()
             .map_err(|e| reject_fmt("internalError", "get password", &e))?;
 
-        let blob =
-            decode_blob(&stored.to_string()).map_err(|m| reject("dataNeedsReenrollment", &m))?;
+        let blob = decode_blob(&stored.to_string_lossy())
+            .map_err(|m| reject("dataNeedsReenrollment", &m))?;
 
         let salt_arr: &[u8; PRF_SALT_LEN] = blob
             .salt
@@ -859,6 +861,7 @@ impl<R: Runtime> Biometry<R> {
 
         let hwnd = window
             .hwnd()
+            .map(|h| HWND(h.0))
             .map_err(|e| reject_fmt("internalError", "resolve window hwnd", &e))?;
 
         let rp_id_str = rp_id_for(&self.0.config().identifier, &domain);
@@ -955,7 +958,9 @@ impl<R: Runtime> Biometry<R> {
         let credential_id: Option<Vec<u8>> = (|| {
             cred.RetrievePassword().ok()?;
             let password = cred.Password().ok()?;
-            decode_blob(&password.to_string()).ok().map(|b| b.cred)
+            decode_blob(&password.to_string_lossy())
+                .ok()
+                .map(|b| b.cred)
         })();
 
         vault
