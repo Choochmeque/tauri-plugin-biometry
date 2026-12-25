@@ -17,10 +17,10 @@ importers:
     devDependencies:
       '@sveltejs/adapter-static':
         specifier: ^4.0.1
-        version: 4.0.1(@sveltejs/kit@3.5.2(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.60.2)(vite@8.4.2))(svelte@5.60.2)(typescript@7.0.2)(vite@8.4.2))
+        version: 4.0.1(@sveltejs/kit@3.7.0(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.60.2)(vite@8.4.2))(svelte@5.60.2)(typescript@7.0.2)(vite@8.4.2))
       '@sveltejs/kit':
-        specifier: ^3.5.2
-        version: 3.5.2(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.60.2)(vite@8.4.2))(svelte@5.60.2)(typescript@7.0.2)(vite@8.4.2)
+        specifier: ^3.7.0
+        version: 3.7.0(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.60.2)(vite@8.4.2))(svelte@5.60.2)(typescript@7.0.2)(vite@8.4.2)
       '@sveltejs/vite-plugin-svelte':
         specifier: ^7.3.3
         version: 7.3.3(svelte@5.60.2)(vite@8.4.2)
@@ -178,8 +178,8 @@ packages:
     peerDependencies:
       '@sveltejs/kit': ^3.0.0-next.0
 
-  '@sveltejs/kit@3.5.2':
-    resolution: {integrity: sha512-NOUA60hur0QRbMbIRtBklUuhm6X4h3xi206E675OEiShd6X1rQvBgvmJm8ERpkV/DMt4hTGdqPgMklPAaH0gjw==}
+  '@sveltejs/kit@3.7.0':
+    resolution: {integrity: sha512-b7RdZz/kVnJNUv1RmX1T1hCaiz9nZ0COPhIHmWS7RFTWhRJ0fV9QnqRU3pv+F65bO6fOhE8IRoBE0/8TazMdAg==}
     engines: {node: '>=22.17'}
     hasBin: true
     peerDependencies:
@@ -539,8 +539,8 @@ packages:
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
 
-  magic-string@1.4.5:
-    resolution: {integrity: sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w==}
+  magic-string@1.5.3:
+    resolution: {integrity: sha512-0sEF9Kk18C0lziFk/Dkn8b3q4pCSNp19gNJeWY1FfjMFAjIgq/PgGCq9qzwoTRSVNRkR+lNG0lM7wnsncgmB1w==}
 
   mri@1.2.0:
     resolution: {integrity: sha512-tzzskb3bG8LvYGFF/mDTpq3jpI6Q9wc3LEmBaghu+DdCssd1FakN7Bc0hVNmEyGq1bq3RgfkCb3cmQLpNPOroA==}
@@ -763,11 +763,11 @@ snapshots:
     dependencies:
       acorn: 8.19.2
 
-  '@sveltejs/adapter-static@4.0.1(@sveltejs/kit@3.5.2(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.60.2)(vite@8.4.2))(svelte@5.60.2)(typescript@7.0.2)(vite@8.4.2))':
+  '@sveltejs/adapter-static@4.0.1(@sveltejs/kit@3.7.0(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.60.2)(vite@8.4.2))(svelte@5.60.2)(typescript@7.0.2)(vite@8.4.2))':
     dependencies:
-      '@sveltejs/kit': 3.5.2(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.60.2)(vite@8.4.2))(svelte@5.60.2)(typescript@7.0.2)(vite@8.4.2)
+      '@sveltejs/kit': 3.7.0(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.60.2)(vite@8.4.2))(svelte@5.60.2)(typescript@7.0.2)(vite@8.4.2)
 
-  '@sveltejs/kit@3.5.2(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.60.2)(vite@8.4.2))(svelte@5.60.2)(typescript@7.0.2)(vite@8.4.2)':
+  '@sveltejs/kit@3.7.0(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.60.2)(vite@8.4.2))(svelte@5.60.2)(typescript@7.0.2)(vite@8.4.2)':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@rolldown/pluginutils': 1.1.2
@@ -776,7 +776,7 @@ snapshots:
       cookie: 2.0.2
       devalue: 6.0.4
       esm-env: 1.2.2
-      magic-string: 1.4.5
+      magic-string: 1.5.3
       mrmime: 2.0.1
       sirv: 3.0.2
       svelte: 5.60.2
@@ -994,7 +994,7 @@ snapshots:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  magic-string@1.4.5:
+  magic-string@1.5.3:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
 
